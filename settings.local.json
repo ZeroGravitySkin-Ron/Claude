@@ -1,0 +1,43 @@
+{
+  "env": {
+    "CLAUDE_PROJECT_DIR": "/home/ron/workspace/Quantum"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(*:*)",
+      "Bash(*)",
+      "Bash(pnpm test:*)",
+      "Bash(find:*)",
+      "Bash(pnpm typecheck:frontend:*)",
+      "Bash(pnpm lint:frontend:*)",
+      "Bash(npx tsc:*)",
+      "Bash(cat:*)",
+      "Bash(git diff:*)",
+      "Skill(backend-dev-guidelines)",
+      "Skill(frontend-dev-guidelines)",
+      "SlashCommand(/superpowers:write-plan)",
+      "Skill(superpowers:writing-plans)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(pnpm run build:frontend:prod:*)",
+      "Bash(tee:*)",
+      "mcp__next-devtools__nextjs_runtime",
+      "Bash(lsof:*)",
+      "Bash(curl:*)",
+      "Bash(docker ps:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker logs:*)",
+      "Bash(docker restart:*)",
+      "Bash(git log:*)",
+      "Bash(git stash show:*)",
+      "Bash(pnpm info:*)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm typecheck:backend:*)",
+      "Bash(pnpm typecheck:*)",
+      "Bash(pnpm nx typecheck:*)",
+      "Bash(chmod:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

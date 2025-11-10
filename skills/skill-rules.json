@@ -1,0 +1,267 @@
+{
+  "version": "1.0",
+  "description": "Skill activation triggers for Claude Code. Controls when skills automatically suggest or block actions.",
+  "skills": {
+    "skill-developer": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Meta-skill for creating and managing Claude Code skills",
+      "promptTriggers": {
+        "keywords": [
+          "skill system",
+          "create skill",
+          "add skill",
+          "skill triggers",
+          "skill rules",
+          "hook system",
+          "skill development",
+          "skill-rules.json"
+        ],
+        "intentPatterns": [
+          "(how do|how does|explain).*?skill",
+          "(create|add|modify|build|update|edit|change).*?skill",
+          "skill.*?(work|trigger|activate|system)"
+        ]
+      }
+    },
+    "backend-dev-guidelines": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Backend development patterns for Quantum's Node.js/Express/TypeScript API with Clerk auth, Prisma DAOs, and asyncHandler pattern",
+      "promptTriggers": {
+        "keywords": [
+          "backend",
+          "backend development",
+          "controller",
+          "service",
+          "DAO",
+          "data access",
+          "route",
+          "routing",
+          "express",
+          "API",
+          "endpoint",
+          "middleware",
+          "validation",
+          "Zod",
+          "Prisma",
+          "database access",
+          "asyncHandler",
+          "Clerk",
+          "authentication",
+          "requireAuthClerk",
+          "getUserPayload",
+          "error handling",
+          "custom errors",
+          "Pino",
+          "logger",
+          "createSuccessResponse",
+          "createErrorResponse"
+        ],
+        "intentPatterns": [
+          "(create|add|implement|build).*?(route|endpoint|API|controller|service)",
+          "(fix|handle|debug).*?(error|exception|backend)",
+          "(add|implement).*?(middleware|validation|error.*?handling|auth)",
+          "(organize|structure|refactor).*?(backend|service|API)",
+          "(how to|best practice).*?(backend|route|controller|service)",
+          "(protect|secure|authenticate).*?(route|endpoint|API)",
+          "(Clerk|JWT|token|auth).*?(middleware|integration)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "apps/backend/src/**/*.ts",
+          "apps/backend/src/routes/**/*.ts",
+          "apps/backend/src/controllers/**/*.ts",
+          "apps/backend/src/services/**/*.ts",
+          "apps/backend/src/middleware/**/*.ts"
+        ],
+        "pathExclusions": [
+          "**/*.test.ts",
+          "**/*.spec.ts",
+          "**/test-setup.ts"
+        ],
+        "contentPatterns": [
+          "Router\\(\\)",
+          "router\\.(get|post|put|delete|patch)",
+          "asyncHandler",
+          "requireAuthClerk",
+          "getUserPayload",
+          "createSuccessResponse",
+          "createErrorResponse",
+          "@quantum/data-access",
+          "ValidationError|NotFoundError|UnauthorizedError"
+        ]
+      }
+    },
+    "frontend-dev-guidelines": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Frontend development patterns for Quantum's Next.js 16 App Router with React 19.2, Tailwind CSS v4, Clerk authentication, Server/Client Components, useEffectEvent, Activity component, and cache signals",
+      "promptTriggers": {
+        "keywords": [
+          "frontend",
+          "Next.js",
+          "React",
+          "component",
+          "page",
+          "Server Component",
+          "Client Component",
+          "use client",
+          "Tailwind",
+          "styling",
+          "Clerk",
+          "authentication",
+          "currentUser",
+          "useUser",
+          "data fetching",
+          "Suspense",
+          "Activity",
+          "useEffectEvent",
+          "cache",
+          "cacheSignal",
+          "nuqs",
+          "route group",
+          "App Router",
+          "loading.tsx",
+          "layout.tsx",
+          "backendJson",
+          "apiClient"
+        ],
+        "intentPatterns": [
+          "(create|add|make|build|update).*?(component|page|layout|route)",
+          "(style|design).*?(component|page|UI)",
+          "(fetch|load).*?data",
+          "(authenticate|protect|secure).*?(page|route)",
+          "(Server Component|Client Component|RSC)",
+          "(Tailwind|styling|CSS)",
+          "(Next\\.js|App Router|route group)",
+          "(use client|async function)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "apps/frontend/src/**/*.tsx",
+          "apps/frontend/src/**/*.ts",
+          "apps/frontend/src/app/**/*.tsx",
+          "apps/frontend/src/components/**/*.tsx",
+          "apps/frontend/src/lib/**/*.ts"
+        ],
+        "pathExclusions": [
+          "**/*.test.tsx",
+          "**/*.test.ts",
+          "**/*.spec.tsx",
+          "**/*.spec.ts",
+          "**/next.config.js",
+          "**/tailwind.config.ts",
+          "**/jest.config.js"
+        ],
+        "contentPatterns": [
+          "'use client'",
+          "export default.*function.*Page",
+          "export default.*Layout",
+          "currentUser\\(\\)",
+          "useUser\\(\\)",
+          "className=",
+          "cn\\(",
+          "tv\\(",
+          "backendJson",
+          "apiClient",
+          "useQueryState",
+          "<Suspense",
+          "<Activity",
+          "useEffectEvent",
+          "cache\\("
+        ]
+      }
+    },
+    "route-tester": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Testing authenticated API routes with JWT cookie-based auth",
+      "promptTriggers": {
+        "keywords": [
+          "test route",
+          "test endpoint",
+          "test API",
+          "route testing",
+          "API testing",
+          "authenticated route",
+          "JWT testing",
+          "cookie auth",
+          "test with auth"
+        ],
+        "intentPatterns": [
+          "(test|debug|verify).*?(route|endpoint|API)",
+          "(how to|how do I).*?test.*?(route|endpoint|API)",
+          "test.*?(authenticated|auth|JWT|cookie)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": ["**/routes/**/*.ts", "**/test-*.js", "**/test-*.ts"],
+        "contentPatterns": [
+          "router\\.(get|post|put|delete|patch)",
+          "app\\.(get|post|put|delete|patch)"
+        ]
+      }
+    },
+    "error-tracking": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Sentry error tracking and performance monitoring patterns",
+      "promptTriggers": {
+        "keywords": [
+          "error handling",
+          "exception",
+          "sentry",
+          "error tracking",
+          "captureException",
+          "monitoring",
+          "performance tracking"
+        ],
+        "intentPatterns": [
+          "(add|create|implement|setup).*?(error handling|sentry|error tracking)",
+          "(fix|handle|catch).*?(error|exception)",
+          "(how to|best practice).*?(error|sentry|monitoring)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/instrument.ts",
+          "**/sentry*.ts",
+          "**/*Controller.ts",
+          "**/*Service.ts"
+        ],
+        "contentPatterns": [
+          "@sentry",
+          "Sentry\\.",
+          "captureException",
+          "captureMessage"
+        ]
+      }
+    }
+  },
+  "notes": {
+    "enforcement_types": {
+      "suggest": "Skill suggestion appears but doesn't block execution",
+      "block": "Requires skill to be used before proceeding (guardrail)",
+      "warn": "Shows warning but allows proceeding"
+    },
+    "priority_levels": {
+      "critical": "Highest - Always trigger when matched",
+      "high": "Important - Trigger for most matches",
+      "medium": "Moderate - Trigger for clear matches",
+      "low": "Optional - Trigger only for explicit matches"
+    },
+    "customization": {
+      "pathPatterns": "Adjust to match your project structure (blog-api, auth-service, etc.)",
+      "keywords": "Add domain-specific terms relevant to your project",
+      "intentPatterns": "Use regex for flexible user intent matching"
+    }
+  }
+}
