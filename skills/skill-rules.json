@@ -244,6 +244,208 @@
           "captureMessage"
         ]
       }
+    },
+    "image-processor-guidelines": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Python FastAPI image processor microservice patterns with Perfect Corp integration, MediaPipe FaceMesh validation, and structured error handling",
+      "promptTriggers": {
+        "keywords": [
+          "image-processor",
+          "imageprocessor",
+          "fastapi",
+          "python api",
+          "perfect corp",
+          "perfectcorp",
+          "face validation",
+          "facemesh",
+          "mediapipe",
+          "skin analysis",
+          "analyze endpoint",
+          "validate endpoint",
+          "correlation headers",
+          "pydantic",
+          "uvicorn",
+          "validation pipeline",
+          "pose estimation",
+          "lighting analysis",
+          "mock mode",
+          "provider integration"
+        ],
+        "intentPatterns": [
+          "(create|add|implement|build).*?(route|endpoint).*?(image.*?processor|FastAPI)",
+          "(fix|debug|handle).*?(image.*?processor|validation|Perfect Corp)",
+          "(add|implement).*?(validation|face.*?check|lighting)",
+          "(how to|best practice).*?(image.*?processor|FastAPI|Python API)",
+          "(Perfect Corp|provider).*?(integration|API)",
+          "(correlation|request.*?id|analysis.*?session)",
+          "(mock|real).*?mode",
+          "(resize|process|normalize).*?image"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "apps/image-processor/**/*.py",
+          "apps/image-processor/src/**/*.py",
+          "apps/image-processor/src/app_http/**/*.py",
+          "apps/image-processor/src/providers/**/*.py",
+          "apps/image-processor/src/validation/**/*.py"
+        ],
+        "pathExclusions": [
+          "**/__tests__/**",
+          "**/*_test.py",
+          "**/*test_*.py",
+          "**/conftest.py"
+        ],
+        "contentPatterns": [
+          "@router",
+          "@router_v1",
+          "FastAPI",
+          "UploadFile",
+          "Depends\\(",
+          "BaseModel",
+          "PerfectCorpApiClient",
+          "validate_face_pipeline",
+          "get_face_mesh",
+          "ensure_valid_upload",
+          "_http_exc",
+          "AppError",
+          "extract_request_id",
+          "extract_analysis_session_id"
+        ]
+      }
+    },
+    "data-access-guidelines": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Prisma-based data access layer patterns with DAO design, UUID primary keys, PostgreSQL RBAC, migration workflows, and type-safe queries",
+      "promptTriggers": {
+        "keywords": [
+          "data-access",
+          "data access",
+          "prisma",
+          "database",
+          "schema",
+          "migration",
+          "dao",
+          "data access object",
+          "postgresql",
+          "postgres",
+          "uuid",
+          "soft delete",
+          "transaction",
+          "prisma client",
+          "schema.prisma",
+          "prisma migrate",
+          "prisma generate",
+          "rbac",
+          "role-based access",
+          "database model",
+          "database relation"
+        ],
+        "intentPatterns": [
+          "(create|add|implement|modify).*?(model|table|schema|migration)",
+          "(create|add|implement|modify).*?(dao|data access)",
+          "(run|create|apply).*?migration",
+          "(prisma|database).*?(schema|model|query|relation)",
+          "(how to|best practice).*?(prisma|database|dao)",
+          "(soft.*?delete|uuid|transaction)",
+          "(rbac|role.*?based.*?access)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "libs/data-access/**/*.ts",
+          "libs/data-access/src/**/*.ts",
+          "libs/data-access/src/lib/dao/**/*.ts",
+          "libs/data-access/prisma/**/*.prisma",
+          "libs/data-access/prisma/migrations/**/*.sql"
+        ],
+        "pathExclusions": [
+          "**/*.spec.ts",
+          "**/*.test.ts",
+          "**/dist/**",
+          "**/node_modules/**"
+        ],
+        "contentPatterns": [
+          "import.*?prisma",
+          "prisma\\.",
+          "@prisma/client",
+          "PrismaClient",
+          "model.*?\\{",
+          "@id @default\\(uuid\\(\\)\\)",
+          "deleted_at",
+          "findUnique",
+          "findMany",
+          "create\\(",
+          "update\\(",
+          "upsert\\(",
+          "\\$transaction"
+        ]
+      }
+    },
+    "shared-libraries-guidelines": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Shared TypeScript libraries patterns with type definitions, Zod validation schemas, utility functions, and cross-project contract maintenance",
+      "promptTriggers": {
+        "keywords": [
+          "shared types",
+          "shared-types",
+          "shared validation",
+          "shared-validation",
+          "shared utils",
+          "shared-utils",
+          "@quantum/shared",
+          "zod schema",
+          "validation schema",
+          "type definition",
+          "shared contract",
+          "enum pattern",
+          "db type",
+          "app type",
+          "reusable schema",
+          "cross-project",
+          "type sync"
+        ],
+        "intentPatterns": [
+          "(create|add|modify|update).*?(shared|type|validation|schema)",
+          "(create|add).*?(enum|constant|utility)",
+          "(sync|maintain|update).*?(contract|type|schema)",
+          "(db.*?type|app.*?type)",
+          "(zod|validation).*?(schema|pattern)",
+          "(import|use).*?@quantum/shared"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "libs/shared/**/*.ts",
+          "libs/shared/types/**/*.ts",
+          "libs/shared/validation/**/*.ts",
+          "libs/shared/utils/**/*.ts"
+        ],
+        "pathExclusions": [
+          "**/*.spec.ts",
+          "**/*.test.ts",
+          "**/dist/**",
+          "**/node_modules/**"
+        ],
+        "contentPatterns": [
+          "@quantum/shared-types",
+          "@quantum/shared-validation",
+          "@quantum/shared-utils",
+          "export.*?interface.*?DB",
+          "export.*?interface.*?App",
+          "export.*?type.*?=",
+          "z\\.object\\(",
+          "z\\.enum\\(",
+          "z\\.infer<typeof",
+          "export const.*?Schema = z\\."
+        ]
+      }
     }
   },
   "notes": {

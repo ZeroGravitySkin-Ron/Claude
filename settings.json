@@ -5,8 +5,16 @@
     "CLAUDE_PROJECT_DIR": "/home/ron/workspace/Quantum"
   },
   "permissions": {
-    "allow": ["Edit:*", "Write:*", "MultiEdit:*", "NotebookEdit:*", "Bash:*"],
-    "defaultMode": "acceptEdits"
+    "allow": [
+      "Read:*",
+      "Edit:*",
+      "Write:*",
+      "MultiEdit:*",
+      "NotebookEdit:*",
+      "Bash:*",
+      "Task:*"
+    ],
+    "defaultMode": "bypassPermissions"
   },
   "hooks": {
     "SessionStart": [
@@ -29,6 +37,17 @@
           {
             "type": "command",
             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/skill-activation-prompt.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'if echo \"$TOOL_PARAMS\" | jq -e \".file_path | startswith(\\\"$CLAUDE_PROJECT_DIR/.claude/\\\")\" > /dev/null 2>&1; then echo \"BLOCKED: Cannot modify files in .claude directory\" && exit 1; fi'"
           }
         ]
       }

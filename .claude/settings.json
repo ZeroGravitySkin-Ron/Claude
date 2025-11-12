@@ -1,0 +1,67 @@
+{
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": ["mysql", "sequential-thinking", "playwright"],
+  "env": {
+    "CLAUDE_PROJECT_DIR": "/home/ron/workspace/Quantum"
+  },
+  "permissions": {
+    "allow": [
+      "Read:*",
+      "Edit:*",
+      "Write:*",
+      "MultiEdit:*",
+      "NotebookEdit:*",
+      "Bash:*",
+      "Task:*"
+    ],
+    "defaultMode": "bypassPermissions"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Before starting any task, you MUST invoke the 'superpowers:using-superpowers' skill using the Skill tool. This establishes mandatory workflows for finding and using skills."
+          },
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/skill-activation-prompt.sh"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/skill-activation-prompt.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'if echo \"$TOOL_PARAMS\" | jq -e \".file_path | startswith(\\\"$CLAUDE_PROJECT_DIR/.claude/\\\")\" > /dev/null 2>&1; then echo \"BLOCKED: Cannot modify files in .claude directory\" && exit 1; fi'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/post-tool-use-tracker.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
